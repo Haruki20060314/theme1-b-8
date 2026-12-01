@@ -7,15 +7,24 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>シフトーク</h1>
+  <header class="app-header">
+    <div class="header-copy">
+      <h1>シフトーク</h1>
+    </div>
   </header>
 
-  <main>
-    <section aria-labelledby="calendar-heading">
-      <h2 id="calendar-heading">勤務カレンダー</h2>
-      <table aria-label="2026年11月のシフトカレンダー">
-        <caption>2026年11月</caption>
+  <main class="page-content">
+    <section id="calendar-section" class="calendar-section">
+      <div class="section-heading calendar-heading">
+        <h2 id="calendar-heading">勤務カレンダー</h2>
+        <div id="calendar-controls" class="month-controls">
+          <button id="prev-month" class="month-button" type="button" aria-label="前月" title="前月">‹</button>
+          <strong id="current-month">2026年11月</strong>
+          <button id="next-month" class="month-button" type="button" aria-label="次月" title="次月">›</button>
+        </div>
+      </div>
+
+      <table aria-labelledby="calendar-heading">
         <thead>
           <tr>
             <th scope="col">月</th>
@@ -27,49 +36,149 @@
             <th scope="col">日</th>
           </tr>
         </thead>
-        <tbody>
+        <!-- 初期表示のカレンダー。月切り替え時は app.js がこの中の日付を更新する。 -->
+        <tbody id="calendar-body">
           <tr>
-            <td></td><td></td><td></td><td></td><td></td><td></td><td>1</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-01">1</button></td>
           </tr>
           <tr>
-            <td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+            <td><button class="date-shift" type="button" data-date="2026-11-02">2</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-03">3</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-04">4</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-05">5</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-06">6</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-07">7</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-08">8</button></td>
           </tr>
           <tr>
-            <td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td>
+            <td><button class="date-shift" type="button" data-date="2026-11-09">9</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-10">10</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-11">11</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-12">12</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-13">13</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-14">14</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-15">15</button></td>
           </tr>
           <tr>
-            <td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td>
+            <td><button class="date-shift" type="button" data-date="2026-11-16">16</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-17">17</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-18">18</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-19">19</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-20">20</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-21">21</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-22">22</button></td>
           </tr>
           <tr>
-            <td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td>
+            <td><button class="date-shift" type="button" data-date="2026-11-23">23</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-24">24</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-25">25</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-26">26</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-27">27</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-28">28</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-29">29</button></td>
           </tr>
           <tr>
-            <td>30</td><td></td><td></td><td></td><td></td><td></td><td></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-30">30</button></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <section aria-labelledby="form-heading">
-      <h2 id="form-heading">シフトを登録</h2>
-      <form>
-        <label for="shift-date">勤務日</label>
-        <input id="shift-date" name="date" type="date">
+    <section id="middle-section" class="lower-sections">
+      <div id="shift-input" class="shift-form-section">
+        <div class="section-heading">
+          <h2>シフト登録</h2>
+        </div>
 
-        <label for="shift-input">シフト内容</label>
-        <input id="shift-input" name="shift" type="text" placeholder="例：早番 9:00〜17:00">
+        <form class="shift-form">
+          <label for="shift-date">勤務日</label>
+          <input type="date" id="shift-date" name="date">
 
-        <button id="add-button" type="button">登録する</button>
-      </form>
+          <label for="start-time">開始時間</label>
+          <input type="time" id="start-time" name="start">
+
+          <label for="end-time">終了時間</label>
+          <input type="time" id="end-time" name="end">
+
+          <button id="add-button" class="add-button" type="button">登録する</button>
+        </form>
+      </div>
+
+      <div id="my-shift-section" class="shift-list-section">
+        <div class="section-heading">
+          <h2>自分のシフト一覧</h2>
+        </div>
+
+        <ul id="shift-list" class="shift-list">
+          <li>登録したシフトがここに並びます。</li>
+        </ul>
+      </div>
     </section>
 
-    <section aria-labelledby="list-heading">
-      <h2 id="list-heading">登録したシフト</h2>
-      <ul id="shift-list">
-        <li>登録したシフトがここに並びます。</li>
-      </ul>
+    <section id="bottom-section" class="lower-sections">
+      <div id="all-shift-section" class="shift-list-section">
+        <div class="section-heading">
+          <h2>みんなのシフト</h2>
+        </div>
+
+        <p id="selected-date">カレンダーの日付を選択してください</p>
+
+        <div id="all-shift-list">
+          <!-- 表示確認用のサンプル -->
+          <div class="employee-row">
+            <span class="employee-name">山田</span>
+            <div class="shift-bar">シフト表示エリア</div>
+          </div>
+
+          <div class="employee-row">
+            <span class="employee-name">田中</span>
+            <div class="shift-bar">シフト表示エリア</div>
+          </div>
+
+          <div class="employee-row">
+            <span class="employee-name">鈴木</span>
+            <div class="shift-bar">シフト表示エリア</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="message-section" class="shift-list-section">
+        <div class="section-heading">
+          <h2>メッセージ</h2>
+        </div>
+
+        <div id="message-list">
+          <!-- 表示確認用のサンプル -->
+          <div class="message-item">
+            <div class="message-name">山田</div>
+            <div class="message-datetime">2026/11/25 09:00</div>
+            <div class="message-text">メッセージがここに表示されます。</div>
+          </div>
+        </div>
+
+        <label for="message-input">メッセージ入力</label>
+        <textarea
+          id="message-input"
+          placeholder="メッセージを入力してください"
+        ></textarea>
+
+        <button id="send-message" type="button">送信</button>
+      </div>
     </section>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
