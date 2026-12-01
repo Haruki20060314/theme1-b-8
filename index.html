@@ -7,40 +7,37 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header>
-    <h1>シフトーク</h1>
+  <header class="app-header">
+    <div class="header-copy">
+      <h1>シフトーク</h1>
+    </div>
   </header>
 
-  <main>
-
-    <!-- ========================= -->
-    <!-- 上部：勤務カレンダー -->
-    <!-- ========================= -->
-    <section id="calendar-section">
-
-      <h2 id="calendar-heading">勤務カレンダー</h2>
-
-      <div id="calendar-controls">
-        <button id="prev-month" type="button">前月</button>
-        <span id="current-month">2026年11月</span>
-        <button id="next-month" type="button">次月</button>
+  <main class="page-content">
+    <section id="calendar-section" class="calendar-section">
+      <div class="section-heading calendar-heading">
+        <h2 id="calendar-heading">勤務カレンダー</h2>
+        <div id="calendar-controls" class="month-controls">
+          <button id="prev-month" class="month-button" type="button" aria-label="前月" title="前月">‹</button>
+          <strong id="current-month">2026年11月</strong>
+          <button id="next-month" class="month-button" type="button" aria-label="次月" title="次月">›</button>
+        </div>
       </div>
 
-      <table aria-label="勤務カレンダー">
+      <table aria-labelledby="calendar-heading">
         <thead>
           <tr>
-            <th>月</th>
-            <th>火</th>
-            <th>水</th>
-            <th>木</th>
-            <th>金</th>
-            <th>土</th>
-            <th>日</th>
+            <th scope="col">月</th>
+            <th scope="col">火</th>
+            <th scope="col">水</th>
+            <th scope="col">木</th>
+            <th scope="col">金</th>
+            <th scope="col">土</th>
+            <th scope="col">日</th>
           </tr>
         </thead>
-
-        <tbody>
+        <!-- 初期表示のカレンダー。月切り替え時は app.js がこの中の日付を更新する。 -->
+        <tbody id="calendar-body">
           <tr>
             <td></td>
             <td></td>
@@ -48,53 +45,46 @@
             <td></td>
             <td></td>
             <td></td>
-            <td>
-              <button class="date-shift">1</button>
-            </td>
+            <td><button class="date-shift" type="button" data-date="2026-11-01">1</button></td>
           </tr>
-
           <tr>
-            <td><button class="date-shift">2</button></td>
-            <td><button class="date-shift">3</button></td>
-            <td><button class="date-shift">4</button></td>
-            <td><button class="date-shift">5</button></td>
-            <td><button class="date-shift">6</button></td>
-            <td><button class="date-shift">7</button></td>
-            <td><button class="date-shift">8</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-02">2</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-03">3</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-04">4</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-05">5</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-06">6</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-07">7</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-08">8</button></td>
           </tr>
-
           <tr>
-            <td><button class="date-shift">9</button></td>
-            <td><button class="date-shift">10</button></td>
-            <td><button class="date-shift">11</button></td>
-            <td><button class="date-shift">12</button></td>
-            <td><button class="date-shift">13</button></td>
-            <td><button class="date-shift">14</button></td>
-            <td><button class="date-shift">15</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-09">9</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-10">10</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-11">11</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-12">12</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-13">13</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-14">14</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-15">15</button></td>
           </tr>
-
           <tr>
-            <td><button class="date-shift">16</button></td>
-            <td><button class="date-shift">17</button></td>
-            <td><button class="date-shift">18</button></td>
-            <td><button class="date-shift">19</button></td>
-            <td><button class="date-shift">20</button></td>
-            <td><button class="date-shift">21</button></td>
-            <td><button class="date-shift">22</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-16">16</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-17">17</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-18">18</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-19">19</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-20">20</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-21">21</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-22">22</button></td>
           </tr>
-
           <tr>
-            <td><button class="date-shift">23</button></td>
-            <td><button class="date-shift">24</button></td>
-            <td><button class="date-shift">25</button></td>
-            <td><button class="date-shift">26</button></td>
-            <td><button class="date-shift">27</button></td>
-            <td><button class="date-shift">28</button></td>
-            <td><button class="date-shift">29</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-23">23</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-24">24</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-25">25</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-26">26</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-27">27</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-28">28</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-29">29</button></td>
           </tr>
-
           <tr>
-            <td><button class="date-shift">30</button></td>
+            <td><button class="date-shift" type="button" data-date="2026-11-30">30</button></td>
             <td></td>
             <td></td>
             <td></td>
@@ -104,156 +94,91 @@
           </tr>
         </tbody>
       </table>
-
     </section>
 
-    <!-- ========================= -->
-    <!-- 中央：シフト登録・自分のシフト -->
-    <!-- ========================= -->
-    <section id="middle-section">
+    <section id="middle-section" class="lower-sections">
+      <div id="shift-input" class="shift-form-section">
+        <div class="section-heading">
+          <h2>シフト登録</h2>
+        </div>
 
-      <!-- 左 -->
-      <div id="shift-input">
+        <form class="shift-form">
+          <label for="shift-date">勤務日</label>
+          <input type="date" id="shift-date" name="date">
 
-        <h2>シフト登録</h2>
+          <label for="start-time">開始時間</label>
+          <input type="time" id="start-time" name="start">
 
-        <form>
+          <label for="end-time">終了時間</label>
+          <input type="time" id="end-time" name="end">
 
-          <label for="shift-date">
-            勤務日
-          </label>
-
-          <input
-            type="date"
-            id="shift-date"
-            name="date"
-          >
-
-          <label for="start-time">
-            開始時間
-          </label>
-
-          <select id="start-time">
-            <option value="">選択してください</option>
-          </select>
-
-          <label for="end-time">
-            終了時間
-          </label>
-
-          <select id="end-time">
-            <option value="">選択してください</option>
-          </select>
-
-          <button
-            id="add-button"
-            type="button"
-          >
-            登録する
-          </button>
-
+          <button id="add-button" class="add-button" type="button">登録する</button>
         </form>
-
       </div>
 
-      <!-- 右 -->
-      <div id="my-shift-section">
+      <div id="my-shift-section" class="shift-list-section">
+        <div class="section-heading">
+          <h2>自分のシフト一覧</h2>
+        </div>
 
-        <h2>自分のシフト一覧</h2>
-
-        <ul id="shift-list">
+        <ul id="shift-list" class="shift-list">
           <li>登録したシフトがここに並びます。</li>
         </ul>
-
       </div>
-
     </section>
 
-    <!-- ========================= -->
-    <!-- 下部：みんなのシフト・メッセージ -->
-    <!-- ========================= -->
-    <section id="bottom-section">
+    <section id="bottom-section" class="lower-sections">
+      <div id="all-shift-section" class="shift-list-section">
+        <div class="section-heading">
+          <h2>みんなのシフト</h2>
+        </div>
 
-      <!-- 左 -->
-      <div id="all-shift-section">
-
-        <h2>みんなのシフト</h2>
-
-        <p id="selected-date">
-          カレンダーの日付を選択してください
-        </p>
+        <p id="selected-date">カレンダーの日付を選択してください</p>
 
         <div id="all-shift-list">
-
+          <!-- 表示確認用のサンプル -->
           <div class="employee-row">
             <span class="employee-name">山田</span>
-            <div class="shift-bar">
-              シフト表示エリア
-            </div>
+            <div class="shift-bar">シフト表示エリア</div>
           </div>
 
           <div class="employee-row">
             <span class="employee-name">田中</span>
-            <div class="shift-bar">
-              シフト表示エリア
-            </div>
+            <div class="shift-bar">シフト表示エリア</div>
           </div>
 
           <div class="employee-row">
             <span class="employee-name">鈴木</span>
-            <div class="shift-bar">
-              シフト表示エリア
-            </div>
+            <div class="shift-bar">シフト表示エリア</div>
           </div>
-
         </div>
-
       </div>
 
-      <!-- 右 -->
-      <div id="message-section">
-
-        <h2>メッセージ</h2>
-
-        <div id="message-list">
-
-          <div class="message-item">
-
-            <div class="message-name">
-              山田
-            </div>
-
-            <div class="message-datetime">
-              2026/11/25 09:00
-            </div>
-
-            <div class="message-text">
-              メッセージがここに表示されます。
-            </div>
-
-          </div>
-
+      <div id="message-section" class="shift-list-section">
+        <div class="section-heading">
+          <h2>メッセージ</h2>
         </div>
 
+        <div id="message-list">
+          <!-- 表示確認用のサンプル -->
+          <div class="message-item">
+            <div class="message-name">山田</div>
+            <div class="message-datetime">2026/11/25 09:00</div>
+            <div class="message-text">メッセージがここに表示されます。</div>
+          </div>
+        </div>
+
+        <label for="message-input">メッセージ入力</label>
         <textarea
           id="message-input"
           placeholder="メッセージを入力してください"
         ></textarea>
 
-        <button
-          id="send-message"
-          type="button"
-        >
-          送信
-        </button>
-
+        <button id="send-message" type="button">送信</button>
       </div>
-
     </section>
-
   </main>
 
   <script src="app.js"></script>
-
 </body>
 </html>
