@@ -68,14 +68,14 @@ const start = startTime.value;
 const end = endTime.value;
 
 if (!date || !start || !end) {
-shiftFeedback.textContent = "å‹¤å‹™æ—¥ã¨é–‹å§‹ãƒ»çµ‚äº†æ™‚é–“ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚"
+shiftFeedback.textContent = "勤務日と開始・終了時間を入力してください。";
 const missingInput = [shiftDate, startTime, endTime].find((input) => !input.value);
 missingInput.focus();
 return;
 }
 
 if (end <= start) {
-shiftFeedback.textContent = "çµ‚äº†æ™‚é–“ã¯é–‹å§‹æ™‚é–“ã‚ˆã‚Šå¾Œã«ã—ã¦ãã ã•ã„ã€‚"
+shiftFeedback.textContent = "終了時間は開始時間より後にしてください。";
 endTime.focus();
 return;
 }
@@ -89,7 +89,7 @@ return;
 shifts = updatedShifts;
 startTime.value = ""
 endTime.value = ""
-shiftFeedback.textContent = "ã‚·ãƒ•ãƒˆã‚’ç™»éŒ²ã—ã¾ã—ãŸã€‚"
+shiftFeedback.textContent = "シフトを登録しました。";
 
 const [year, month] = date.split("-").map(Number);
 displayedMonth.setFullYear(year, month - 1, 1);
@@ -111,7 +111,7 @@ shifts = updatedShifts;
 renderCalendar();
 renderShiftList();
 renderSelectedShifts();
-shiftFeedback.textContent = "ã‚·ãƒ•ãƒˆã‚’å‰Šé™¤ã—ã¾ã—ãŸã€‚"
+shiftFeedback.textContent = "シフトを削除しました。";
 }
 
 function changeMonth(offset) {
@@ -133,7 +133,7 @@ renderSelectedShifts();
 function renderCalendar() {
 const year = displayedMonth.getFullYear();
 const month = displayedMonth.getMonth();
-currentMonth.textContent = `${year}å¹´${month + 1}æœˆ`;
+currentMonth.textContent = `${year}年${month + 1}月`;
 
 const firstColumn = (displayedMonth.getDay() + 6) % 7;
 const lastDay = new Date(displayedMonth);
@@ -190,9 +190,9 @@ left.date.localeCompare(right.date) || left.start.localeCompare(right.start)
 
 for (const shift of sortedShifts) {
 const item = createElement("li", "shift-item");
-const removeButton = createElement("button", "remove-button", "å‰Šé™¤");
+    const removeButton = createElement("button", "remove-button", "削除");
 removeButton.type = "button"
-removeButton.setAttribute("aria-label", `${shift.date} ${shiftTime(shift)}ã‚’å‰Šé™¤`);
+    removeButton.setAttribute("aria-label", `${shift.date} ${shiftTime(shift)}を削除`);
 removeButton.addEventListener("click", () => removeShift(shift.id));
 
 item.append(
@@ -204,7 +204,7 @@ items.append(item);
 }
 
 if (!items.hasChildNodes()) {
-items.append(createElement("li", "empty-message", "ç™»éŒ²ã—ãŸã‚·ãƒ•ãƒˆãŒã“ã“ã«ä¸¦ã³ã¾ã™ã€‚"));
+    items.append(createElement("li", "empty-message", "登録したシフトがここに並びます。"));
 }
 shiftList.replaceChildren(items);
 }
@@ -212,7 +212,7 @@ shiftList.replaceChildren(items);
 function renderSelectedShifts() {
 allShiftList.replaceChildren();
 if (!selectedDateKey) {
-selectedDate.textContent = "ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã®æ—¥ä»˜ã‚’é¸æŠžã—ã¦ãã ã•ã„ã€‚"
+    selectedDate.textContent = "カレンダーの日付を選択してください。";
 return;
 }
 
@@ -222,14 +222,14 @@ date.setDate(day);
 selectedDate.textContent = dateFormatter.format(date);
 const dateShifts = shiftsOn(selectedDateKey);
 if (dateShifts.length === 0) {
-allShiftList.append(createElement("p", "empty-message", "ã“ã®æ—¥ã®ã‚·ãƒ•ãƒˆã¯ã‚ã‚Šã¾ã›ã‚“ã€‚"));
+    allShiftList.append(createElement("p", "empty-message", "この日のシフトはありません。"));
 return;
 }
 
 for (const shift of dateShifts) {
 const row = createElement("div", "employee-row");
 row.append(
-createElement("span", "employee-name", "è‡ªåˆ†"),
+      createElement("span", "employee-name", "自分"),
 " ",
 createElement("span", "shift-bar", shiftTime(shift))
 );
@@ -240,7 +240,7 @@ allShiftList.append(row);
 function sendMessage() {
 const text = messageInput.value.trim();
 if (!text) {
-messageFeedback.textContent = "ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚"
+    messageFeedback.textContent = "メッセージを入力してください。";
 messageInput.focus();
 return;
 }
@@ -254,7 +254,7 @@ return;
 messages = updatedMessages;
 renderMessages();
 messageInput.value = ""
-messageFeedback.textContent = "ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’é€ä¿¡ã—ã¾ã—ãŸã€‚"
+  messageFeedback.textContent = "メッセージを送信しました。";
 }
 
 function renderMessages() {
@@ -278,12 +278,12 @@ messageText.append(document.createElement("br"));
 messageText.append(line);
 }
 
-item.append(createElement("div", "message-name", "è‡ªåˆ†"), timestamp, messageText);
+    item.append(createElement("div", "message-name", "自分"), timestamp, messageText);
 items.append(item);
 }
 
 if (!items.hasChildNodes()) {
-items.append(createElement("p", "empty-message", "ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒã“ã“ã«è¡¨ç¤ºã•ã‚Œã¾ã™ã€‚"));
+    items.append(createElement("p", "empty-message", "メッセージがここに表示されます。"));
 }
 messageList.replaceChildren(items);
 }
@@ -295,7 +295,7 @@ return shifts
 }
 
 function shiftTime(shift) {
-return `${shift.start}ï½ž${shift.end}`;
+  return `${shift.start}～${shift.end}`;
 }
 
 function toDateKey(date) {
@@ -332,7 +332,7 @@ try {
 localStorage.setItem(key, JSON.stringify(records));
 return true;
 } catch {
-feedback.textContent = "ä¿å­˜ã§ãã¾ã›ã‚“ã§ã—ãŸã€‚ãƒ–ãƒ©ã‚¦ã‚¶ãƒ¼ã®ä¿å­˜è¨­å®šã‚’ç¢ºèªã—ã¦ãã ã•ã„ã€‚"
+    feedback.textContent = "保存できませんでした。ブラウザーの保存設定を確認してください。";
 return false;
 }
 }
